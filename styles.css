@@ -1,0 +1,305 @@
+/* styles.css — Injected card styles for the GitHub profile page */
+
+#vibe-checker-card {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+  color: #e6edf3;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  max-width: 100%;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+#vibe-checker-card .vibe-card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#vibe-checker-card .vibe-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+#vibe-checker-card .vibe-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6edf3;
+  flex: 1;
+  letter-spacing: 0.2px;
+}
+
+#vibe-checker-card .vibe-close {
+  background: none;
+  border: none;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+#vibe-checker-card .vibe-close:hover {
+  color: #e6edf3;
+  background: #21262d;
+}
+
+/* ── Verdict ──────────────────────────────────────────────────────────────── */
+
+#vibe-checker-card .vibe-verdict {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+#vibe-checker-card .vibe-verdict__label {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e6edf3;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 20px;
+  padding: 4px 16px;
+}
+
+/* ── Score Bars ───────────────────────────────────────────────────────────── */
+
+#vibe-checker-card .vibe-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#vibe-checker-card .vibe-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#vibe-checker-card .vibe-bar-label {
+  width: 72px;
+  font-size: 12px;
+  color: #8b949e;
+  flex-shrink: 0;
+}
+
+#vibe-checker-card .vibe-bar-track {
+  flex: 1;
+  background: #21262d;
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+}
+
+#vibe-checker-card .vibe-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#vibe-checker-card .vibe-bar--vibe {
+  background: linear-gradient(90deg, #388bfd, #a371f7);
+}
+
+#vibe-checker-card .vibe-bar--manual {
+  background: linear-gradient(90deg, #3fb950, #26a641);
+}
+
+#vibe-checker-card .vibe-bar-pct {
+  width: 34px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6edf3;
+  flex-shrink: 0;
+}
+
+/* ── Signals ──────────────────────────────────────────────────────────────── */
+
+#vibe-checker-card .vibe-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #8b949e;
+  margin-bottom: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #21262d;
+}
+
+#vibe-checker-card .vibe-section-sub {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #484f58;
+}
+
+#vibe-checker-card .vibe-signals {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#vibe-checker-card .vibe-signal {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+}
+
+#vibe-checker-card .vibe-signal__icon {
+  flex-shrink: 0;
+  font-size: 13px;
+  margin-top: 1px;
+  width: 16px;
+  text-align: center;
+}
+
+#vibe-checker-card .vibe-signal--hit .vibe-signal__icon {
+  color: #3fb950;
+}
+
+#vibe-checker-card .vibe-signal--miss .vibe-signal__icon {
+  color: #484f58;
+}
+
+#vibe-checker-card .vibe-signal__body {
+  flex: 1;
+  min-width: 0;
+}
+
+#vibe-checker-card .vibe-signal__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#vibe-checker-card .vibe-signal__label {
+  font-weight: 600;
+  color: #e6edf3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#vibe-checker-card .vibe-signal--miss .vibe-signal__label {
+  color: #8b949e;
+}
+
+#vibe-checker-card .vibe-signal__weight {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8b949e;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+#vibe-checker-card .vibe-signal__mbar {
+  height: 4px;
+  background: #21262d;
+  border-radius: 2px;
+  margin: 4px 0 3px;
+  overflow: hidden;
+}
+
+#vibe-checker-card .vibe-signal__mfill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+#vibe-checker-card .vibe-signal__mfill.vibe-signal--hit {
+  background: linear-gradient(90deg, #388bfd, #a371f7);
+}
+
+#vibe-checker-card .vibe-signal__mfill.vibe-signal--miss {
+  background: #30363d;
+}
+
+#vibe-checker-card .vibe-signal__detail {
+  display: block;
+  color: #8b949e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ── Repo List ───────────────────────────────────────────────────────────── */
+
+#vibe-checker-card .vibe-repo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+#vibe-checker-card .vibe-repo-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  color: #e6edf3;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 2px 9px;
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+#vibe-checker-card .vibe-footer {
+  font-size: 11px;
+  color: #484f58;
+  border-top: 1px solid #21262d;
+  padding-top: 10px;
+  text-align: center;
+}
+
+/* ── Loading State ────────────────────────────────────────────────────────── */
+
+#vibe-checker-card.vibe-card--loading .vibe-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8b949e;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+#vibe-checker-card .vibe-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #30363d;
+  border-top-color: #388bfd;
+  border-radius: 50%;
+  animation: vibe-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes vibe-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Error State ──────────────────────────────────────────────────────────── */
+
+#vibe-checker-card.vibe-card--error .vibe-error {
+  color: #f85149;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 4px 0;
+}

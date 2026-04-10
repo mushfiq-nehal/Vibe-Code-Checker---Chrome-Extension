@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Code Checker</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+      border-bottom: 1px solid #30363d;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-icon { font-size: 22px; }
+    .header-title { font-size: 15px; font-weight: 700; color: #e6edf3; }
+    .header-sub { font-size: 11px; color: #8b949e; margin-top: 2px; }
+
+    .body { padding: 16px 20px; }
+
+    .section { margin-bottom: 20px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8b949e;
+      margin-bottom: 8px;
+    }
+
+    .token-input-wrap { position: relative; }
+    .token-input {
+      width: 100%;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #e6edf3;
+      font-size: 13px;
+      padding: 8px 70px 8px 10px;
+      outline: none;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      transition: border-color 0.2s;
+    }
+    .token-input:focus { border-color: #388bfd; }
+    .token-input::placeholder { color: #484f58; }
+    .token-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #8b949e;
+      cursor: pointer;
+      font-size: 11px;
+      padding: 2px 4px;
+    }
+    .token-toggle:hover { color: #e6edf3; }
+
+    .token-hint {
+      font-size: 11px;
+      color: #8b949e;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .token-hint a { color: #388bfd; text-decoration: none; }
+    .token-hint a:hover { text-decoration: underline; }
+
+    .token-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .token-status--set {
+      background: #0d2119;
+      border-color: #2ea04326;
+      color: #3fb950;
+    }
+    .token-status--unset {
+      background: #1c1004;
+      border-color: #9e6a0326;
+      color: #d29922;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s;
+    }
+    .btn--primary {
+      background: #238636;
+      border-color: #2ea04326;
+      color: #fff;
+    }
+    .btn--primary:hover { background: #2ea043; }
+    .btn--secondary {
+      background: #21262d;
+      border-color: #30363d;
+      color: #e6edf3;
+    }
+    .btn--secondary:hover { background: #30363d; }
+    .btn--danger {
+      background: #21262d;
+      border-color: #30363d;
+      color: #f85149;
+    }
+    .btn--danger:hover { background: #da36361a; border-color: #f85149; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #21262d;
+      margin: 4px 0 20px;
+    }
+
+    .rate-limit-info {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+    .rate-limit-info strong { color: #e6edf3; }
+
+    .toast {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #388bfd;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast--show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      padding: 10px 20px 14px;
+      font-size: 11px;
+      color: #484f58;
+      text-align: center;
+      border-top: 1px solid #21262d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <span class="header-icon">🤖</span>
+    <div>
+      <div class="header-title">Vibe Code Checker</div>
+      <div class="header-sub">GitHub Profile Analyzer</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- GitHub Token -->
+    <div class="section">
+      <div class="section-label">GitHub Personal Access Token</div>
+      <div class="token-input-wrap">
+        <input
+          type="password"
+          id="tokenInput"
+          class="token-input"
+          placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="token-toggle" id="tokenToggle" title="Show/hide token">Show</button>
+      </div>
+      <div id="tokenStatus" class="token-status token-status--unset">
+        <span>⚠</span> No token set — limited to 60 API calls/hour
+      </div>
+      <p class="token-hint">
+        Optional but recommended. Increases rate limit to 5,000/hour.<br>
+        <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=VibeChecker" target="_blank">
+          → Generate a token (read-only public_repo)
+        </a>
+      </p>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Actions -->
+    <div class="section">
+      <div class="section-label">Actions</div>
+      <div class="btn-row">
+        <button class="btn btn--primary" id="saveBtn">💾 Save Token</button>
+        <button class="btn btn--danger" id="clearCacheBtn">🗑 Clear Cache</button>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- How it works -->
+    <div class="section">
+      <div class="section-label">How it works</div>
+      <div class="rate-limit-info">
+        Visit any <strong>GitHub profile</strong> and the extension will automatically analyze their public repos and show a <strong>Vibe Score</strong>.<br><br>
+        Checks for: AI config files, commit message patterns, commit burst activity, and AI tool mentions in repo descriptions.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>Vibe Code Checker v1.0</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
