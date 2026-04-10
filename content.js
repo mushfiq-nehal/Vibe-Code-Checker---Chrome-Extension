@@ -114,9 +114,16 @@
     const vibeBarWidth = Math.max(2, vibePercent);
     const manualBarWidth = Math.max(2, manualPercent);
 
+    // Signals where "detected" means something BAD is MISSING (inverted logic)
+    const INVERTED_SIGNALS = new Set(["quality_combo"]);
+
     const signalsHtml = signals
       .map((s) => {
-        const icon = s.detected ? "✓" : "○";
+        const isInverted = INVERTED_SIGNALS.has(s.id);
+        // For inverted: detected (missing) = warning; not detected (present) = good
+        const icon = isInverted
+          ? (s.detected ? "⚠" : "✓")
+          : (s.detected ? "✓" : "○");
         const cls = s.detected ? "vibe-signal--hit" : "vibe-signal--miss";
         const contribWidth = Math.max(2, Math.round((s.contribution / (s.weight || 1)) * 100));
         return `<li class="vibe-signal ${cls}">
@@ -153,7 +160,7 @@
 
       <div class="vibe-bars">
         <div class="vibe-bar-row">
-          <span class="vibe-bar-label">🤖 Vibe</span>
+          <span class="vibe-bar-label">🤖 AI-Assisted</span>
           <div class="vibe-bar-track">
             <div class="vibe-bar vibe-bar--vibe" style="width:${vibeBarWidth}%"></div>
           </div>

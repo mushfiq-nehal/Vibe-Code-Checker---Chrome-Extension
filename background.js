@@ -76,30 +76,39 @@ async function analyzeRepo(repo, headers) {
   // Start with root-level file/dir names
   let allFiles = [...rootData.files, ...rootData.dirs];
 
-  // If .github/ or .cursor/ dirs exist, fetch their contents too
+  // If key subdirs exist, fetch their contents too (for AI config + CI detection)
   const subdirChecks = [];
   if (rootData.dirs.includes(".github")) {
-    subdirChecks.push(
-      fetchDirFileNames(repo.full_name, ".github", headers)
-    );
+    subdirChecks.push(fetchDirFileNames(repo.full_name, ".github", headers));
   }
   if (rootData.dirs.includes(".cursor")) {
-    subdirChecks.push(
-      fetchDirFileNames(repo.full_name, ".cursor", headers)
-    );
+    subdirChecks.push(fetchDirFileNames(repo.full_name, ".cursor", headers));
   }
 
   if (subdirChecks.length > 0) {
-    const results = await Promise.allSettled(subdirChecks);
-    for (const r of results) {
+    const level1 = await Promise.allSettled(subdirChecks);
+    for (const r of level1) {
       if (r.status === "fulfilled") allFiles.push(...r.value);
     }
+  }
+
+  // Also fetch .github/workflows so CI files are visible to the quality scorer
+  if (rootData.dirs.includes(".github")) {
+    try {
+      const wfFiles = await fetchDirFileNames(repo.full_name, ".github/workflows", headers);
+      allFiles.push(...wfFiles);
+    } catch (_) { /* ignore */ }
   }
 
   return {
     name: repo.name,
     description: repo.description || "",
     stars: repo.stargazers_count,
+    forks: repo.forks_count,
+    openIssues: repo.open_issues_count,
+    createdAt: repo.created_at,   // ISO string — for velocity / evolution scoring
+    pushedAt: repo.pushed_at,
+    size: repo.size,              // KB — large size on new repo = AI scaffold
     commits: commits.status === "fulfilled" ? commits.value : [],
     rootFiles: allFiles,
     defaultBranch: repo.default_branch,
